@@ -10,9 +10,15 @@
         <module name="shop-starter" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="build-1-route" target="25" />
+      <module name="build-2-route" target="25" />
+    </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="build-1-route" options="-parameters" />
+      <module name="build-2-route" options="-parameters" />
       <module name="shop-starter" options="-parameters" />
       <module name="springai" options="-parameters" />
     </option>
