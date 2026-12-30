@@ -1,0 +1,37 @@
+
+spring:
+  datasource:
+    url: jdbc:mariadb://localhost:3307/rag_db
+    username: root
+    password: root123
+    driver-class-name: org.mariadb.jdbc.Driver
+
+  ai:
+    session:
+      repository:
+        jdbc:
+          initialize-schema: always
+    google:
+      genai:
+        api-key: ${GOOGLE_API_KEY}
+        chat:
+          model: gemini-3.5-flash-lite
+        embedding:
+          api-key: ${GOOGLE_API_KEY}
+          text:
+            model: gemini-embedding-001
+            dimensions: 1536
+
+    vectorstore:
+      mariadb:
+        initialize-schema: true
+        distance-type: COSINE
+        dimensions: 1536
+#logging:
+#  level:
+#    org:
+#      springframework:
+#        ai:
+#          chat:
+#            client:
+#              advisor: DEBUG
